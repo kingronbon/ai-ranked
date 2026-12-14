@@ -34,13 +34,6 @@ var modules = [
       "What AI actually is, how machines learn from data, and why chatbots end up getting things wrong sometimes.",
     lessons: [
       // Lesson 1
-      // Sources:
-      // - Origin of the term (1955 proposal, 1956 workshop): https://ai.umbc.edu/news/post/151898/
-      //   and https://www-formal.stanford.edu/jmc/slides/dartmouth/dartmouth/node1.html
-      // - Narrow AI is the only type that exists today: https://www.ibm.com/think/topics/artificial-intelligence-types_msm_moved
-      // - AGI is theoretical: https://www.ibm.com/think/topics/artificial-general-intelligence-examples
-      // - Experts debate the definition: https://ibm.com/think/news/ruchir-puri-useful-artificial-intelligence
-      // - AI does not think like a human: https://ai4k12.org/wp-content/uploads/AI4K12_Five_Big_Ideas_Poster_v2.pdf
       {
         title: "Lesson 1: What Is AI?",
         slides: [
@@ -97,11 +90,6 @@ var modules = [
       },
 
       // Lesson 2
-      // Sources:
-      // - What machine learning is: https://www.ibm.com/think/topics/machine-learning
-      // - Three types (supervised, unsupervised, reinforcement): https://www.ibm.com/topics/machine-learning-algorithms
-      // - Unsupervised clustering example: https://www.ibm.com/blog/machine-learning-types/
-      // - ML needs lots of data: https://lists.aaai.org/ai4k12/cache/15944264/2.pdf
       {
         title: "Lesson 2: How Machines Learn",
         slides: [
@@ -155,14 +143,6 @@ var modules = [
       },
 
       // Lesson 3
-      // Sources:
-      // - LLMs predict next tokens: https://www.manning.com/preview/understanding-ai/chapter-2
-      // - Next-word prediction and fine-tuning: https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/
-      //   and https://cset.georgetown.edu/article/how-developers-steer-language-model-outputs-large-language-models-explained-part-2/
-      // - Pre-training then fine-tuning with human feedback: https://www.ibm.com/topics/machine-learning-algorithms
-      // - Tokens can be words or parts of words: https://www.techtarget.com/news/How-do-LLMs-like-ChatGPT-work/834976/
-      // - Image generators (diffusion): https://arxiv.org/pdf/2211.13095
-      // - Hallucinations: https://arxiv.org/pdf/2508.10272 (preprint) and https://www.aol.com/news/ai-hallucinations-why-chatbots-things-211500516.html
       {
         title: "Lesson 3: Chatbots and Generative AI",
         slides: [
@@ -216,9 +196,6 @@ var modules = [
       },
 
       // Lesson 4
-      // Sources:
-      // - Perception is a Big Idea in AI (computers perceive the world using sensors): https://lists.aaai.org/ai4k12/cache/15944264/2.pdf
-      // - Facial analysis error rates (training/test data lacked variety): https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212
       {
         title: "Lesson 4: How AI Sees and Hears",
         slides: [
@@ -276,11 +253,6 @@ var modules = [
       "Useful AI tools, how to write strong prompts, and smarter ways to study with AI.",
     lessons: [
       // Lesson 1
-      // Sources:
-      // - YouTube recommendation signals: https://support.google.com/youtube/answer/16089387?
-      // - Netflix recommendation factors: https://help.netflix.com/en/node/100639/us
-      // - Image generators trained on image-text pairs: https://arxiv.org/pdf/2309.10020
-      // - ChatGPT is considered narrow AI (text-based chat): https://www.ibm.com/think/topics/artificial-intelligence-types_msm_moved
       {
         title: "Lesson 1: Types of AI Tools",
         slides: [
@@ -339,11 +311,6 @@ var modules = [
       },
 
       // Lesson 2
-      // Sources:
-      // - Anthropic prompt engineering overview: https://docs.anthropic.com/claude/docs/prompt-engineering
-      // - Be clear and direct: https://docs.anthropic.com/en/docs/be-clear-direct
-      // - Six techniques (context, break into steps...): https://www-cdn.anthropic.com/62df988c101af71291b06843b63d39bbd600bed8.pdf
-      // - Effective prompting techniques: https://www.anthropic.com/ai-fluency/deep-dive-2-effective-prompting-techniques
       {
         title: "Lesson 2: Writing Good Prompts",
         slides: [
@@ -401,14 +368,6 @@ var modules = [
       },
 
       // Lesson 3
-      // Sources:
-      // - Lawyers sanctioned for fake ChatGPT cases: https://malaysia.news.yahoo.com/york-lawyers-sanctioned-using-fake-220310213.html (Reuters)
-      //   and https://news.bloomberglaw.com/litigation/chatgpt-phony-legal-filing-case-gets-lawyers-a-5-000-fine
-      // - Hallucinated facts, statistics, quotes, fake references: https://arxiv.org/pdf/2508.10272 (preprint)
-      // - Teachers let AI errors stand more often: https://www.brookings.edu/articles/making-ai-work-for-schools
-      // - Lateral reading: https://library.queens.edu/misinformation-on-social-media/evaluating-sources
-      //   and https://www.aft.org/ae/spring2025/caulfield_wineburg
-      // - SIFT: https://depts.washington.edu/learncip/sift
       {
         title: "Lesson 3: Checking AI's Work",
         slides: [
@@ -466,11 +425,6 @@ var modules = [
       },
 
       // Lesson 4
-      // Sources:
-      // - Practice testing beats restudying (the 'testing effect'): https://pmc.ncbi.nlm.nih.gov/articles/PMC10381660
-      // - Retrieval practice, open-book is still better than rereading; short-answer may beat multiple choice: https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/retrievalpractice/
-      // - Time spent rereading is better spent on retrieval: https://www.purdue.edu/newsroom/research/2011/110120KarpickeScience.html
-      // - Hallucination risk (check AI explanations): https://arxiv.org/pdf/2508.10272 (preprint)
       {
         title: "Lesson 4: Study Smarter with AI",
         slides: [
@@ -533,13 +487,6 @@ var modules = [
       "Academic integrity, bias, deepfakes, and keeping your personal information safe.",
     lessons: [
       // Lesson 1
-      // Sources:
-      // - Gender Shades study: https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212
-      //   and https://www.media.mit.edu/projects/gender-shades/press-kit/
-      // - Amazon recruiting tool: https://www.technologyreview.com/2018/10/10/139858/
-      //   and https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women (Reuters)
-      //   and https://www.rnz.co.nz/news/world/368488/amazon-scraps-sexist-ai-recruiting-tool
-      // - Humans in the loop: https://www.edweek.org/technology/education-dept-teachers-must-be-central-to-unlocking-how-ai-can-improve-learning/2023/05
       {
         title: "Lesson 1: Bias and Fairness",
         slides: [
@@ -593,15 +540,6 @@ var modules = [
       },
 
       // Lesson 2
-      // Sources:
-      // - Chats may be used for training: https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot
-      // - Assume chats aren't private: https://www.inside.unsw.edu.au/campus-life/make-sure-your-data-safe-in-chatbot-conversations
-      // - Temporary chat and opting out: https://www.mozillafoundation.org/en/privacynotincluded/articles/how-to-protect-your-privacy-from-chatgpt-and-other-ai-chatbots/
-      // - What not to share: https://pirg.org/newjersey/center/resources/chatgpt-privacy/
-      // - Age limits (UNESCO suggested considering 13): https://news.un.org/en/story/2023/09/1140477
-      // - Voice cloning scams: https://consumer.ftc.gov/node/80688 and https://consumer.ftc.gov/scams/family-emergency-scams
-      // - Deepfakes (FBI IC3): https://www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf
-      //   and https://www.ic3.gov/PSA/2026/PSA260720
       {
         title: "Lesson 2: Privacy and Safety",
         slides: [
@@ -660,11 +598,6 @@ var modules = [
       },
 
       // Lesson 3
-      // Sources:
-      // - Educator-led, ethical, teach students to evaluate and appropriately use AI: https://www.nd.gov/dpi/sites/www/files/documents/Academic%20Support/Using%20Federal%20Funds%20to%20Support%20AI%20in%20Education.pdf
-      //   and https://www.ed.gov/about/news/press-release/us-department-of-education-issues-guidance-artificial-intelligence-use-schools-proposes-additional-supplemental-priority
-      // - AI detectors can falsely accuse students: https://www.edweek.org/technology/need-guidance-on-how-to-avoid-ai-pitfalls-new-resources-aim-to-help-schools/2024/11
-      // - Long-term effects on learning remain uncertain: https://www.brookings.edu/articles/making-ai-work-for-schools
       {
         title: "Lesson 3: Using AI Honestly",
         slides: [
@@ -723,13 +656,6 @@ var modules = [
       },
 
       // Lesson 4
-      // Sources:
-      // - MLA: cite when you paraphrase, quote, or use AI content; don't treat AI as an author: https://guides.library.brandeis.edu/citeai/mla
-      //   and https://info.library.okstate.edu/AI/MLA and https://style.mla.org/citing-generative-ai/
-      // - MLA template (prompt, tool, version, company, date, URL): https://open.maricopa.edu/mlainminutes9thedition/?p=456
-      // - APA: disclose AI use and cite the chat or tool: https://apastyle.apa.org/blog/cite-generative-ai-references
-      // - Acknowledge process uses like brainstorming or proofreading: https://guides.library.unr.edu/apacitation/generativeai
-      // - Check with your instructor; AI can create fake citations: https://open.maricopa.edu/apainminutes/chapter/generative-ai-and-citation/
       {
         title: "Lesson 4: Giving Credit and Citing AI",
         slides: [
