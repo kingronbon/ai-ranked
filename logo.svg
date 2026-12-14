@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="500" viewBox="0 0 1800 500">
+ <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35D4FF"/><stop offset="1" stop-color="#1767F5"/></linearGradient>
+  <linearGradient id="rank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#258CFF"/><stop offset="0.58" stop-color="#416BFA"/><stop offset="1" stop-color="#8B4CF6"/></linearGradient>
+ </defs>
+ <!-- geometric ranking mark -->
+ <g transform="translate(65 62)">
+  <path d="M38 326 L184 55 Q194 36 207 55 L330 278 L273 278 L205 151 L119 326 Z" fill="url(#blue)"/>
+  <rect x="224" y="218" width="44" height="108" rx="5" fill="#237DF8"/>
+  <rect x="283" y="169" width="44" height="157" rx="5" fill="#3981F8"/>
+  <rect x="342" y="119" width="44" height="207" rx="5" fill="#665CF5"/>
+  <path d="M27 300 C112 384 285 374 407 254" fill="none" stroke="url(#rank)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M390 252 L418 237 L410 271" fill="none" stroke="#7957F5" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M362 38 L372 67 L401 77 L372 87 L362 116 L352 87 L323 77 L352 67 Z" fill="#43CFFF"/>
+ </g>
+ <!-- wordmark -->
+ <g font-family="Inter, 'Inter Display', Arial, sans-serif" font-weight="800" letter-spacing="-7">
+  <text x="525" y="333" font-size="176" fill="#35D4FF">AI</text>
+  <text x="760" y="333" font-size="176" fill="url(#rank)">RANKED</text>
+ </g>
+</svg>
