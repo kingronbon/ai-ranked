@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Artificial Intelligence | AI Ranked</title>
+    <meta
+      name="description"
+      content="AI RANKED is a free, gamified platform that teaches high school students how AI works, how to use AI tools effectively, and how to use AI ethically."
+    />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="landing" data-page="landing">
+    <header class="gh" id="gh">
+      <div class="gh-inner">
+        <a class="gh-logo" href="#/" aria-label="AI Ranked Home"
+          ><img src="images/logo.svg" alt="AI Ranked"
+        /></a>
+        <div class="gh-nav" role="navigation" aria-label="Main">
+          <a href="#/" data-nav="landing">Home</a>
+          <a href="#/learn" data-nav="learn">Learn</a>
+          <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+          <a href="#/references" data-nav="references">References</a>
+        </div>
+        <a class="gh-chip" href="#/dashboard"
+          ><span aria-live="polite"
+            >Streak <span id="topStreak">0</span> ·
+            <span id="topXp">0</span> XP</span
+          ></a
+        >
+      </div>
+    </header>
+
+    <div id="root"></div>
+
+    <template id="t-landing">
+      <a class="skip" href="#main">Skip to content</a>
+
+      <main id="main">
+        <section class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <p class="eyebrow">Grades 9–12 · Free · Self-paced</p>
+              <h1>AI the right way.</h1>
+              <p class="lead">
+                Three quick modules that have gamified AI learning, taking you
+                from an AI noob to using AI like a pro. From lessons, to
+                quizzes, even XP and badges, you'll learn AI the right way.
+              </p>
+              <a class="btn" href="#/learn">Start Module 1</a>
+              <a class="btn btn-ghost" href="#/dashboard"> See my progress </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap section">
+          <h2>Your learning path</h2>
+          <p class="small">
+            Complete the modules in order, or jump to any topic.
+          </p>
+          <div class="mod-grid" id="modGrid"></div>
+        </section>
+
+        <section class="wrap section">
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="card">
+              <strong>1. Read</strong>
+              <p>Short lessons written for high school students.</p>
+            </div>
+            <div class="card">
+              <strong>2. Check off</strong>
+              <p>Mark each lesson done to earn 10 XP.</p>
+            </div>
+            <div class="card">
+              <strong>3. Quiz</strong>
+              <p>
+                Every lesson has its own quiz right beside it. Pass it to finish
+                the lesson.
+              </p>
+            </div>
+            <div class="card">
+              <strong>4. Level up</strong>
+              <p>Unlock ranks and badges on your dashboard.</p>
+            </div>
+          </div>
+
+          <p class="rank-line">
+            <span class="small">Your rank right now:</span>
+            <strong id="rankName">Bronze</strong> · <span id="xpNow">0</span> XP
+            ·
+            <a href="#/dashboard">Open dashboard</a>
+          </p>
+        </section>
+      </main>
+    </template>
+
+    <template id="t-learn">
+      <main class="home">
+        <div id="path" class="path"></div>
+        <aside id="side" class="side"></aside>
+      </main>
+
+      <div id="toast" class="toast"></div>
+    </template>
+
+    <template id="t-references">
+      <style>
+        .refs {
+          max-width: 860px;
+          margin: 0 auto;
+          padding: 24px 20px 80px;
+        }
+        .refs h3 {
+          margin: 1.4em 0 0.5em;
+          font-size: 1.05rem;
+        }
+        .refs ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+        .refs li {
+          padding-left: 2.5em;
+          text-indent: -2.5em;
+          margin: 0 0 0.7em;
+          line-height: 1.5;
+        }
+        .refs li a {
+          overflow-wrap: anywhere;
+        }
+      </style>
+      <main class="wrap section refs">
+        <h1>References</h1>
+        <p class="small">
+          These are the sources used in each lesson, cited in MLA style (9th
+          edition). Some sources are used in more than one lesson, so they show
+          up more than once.
+        </p>
+        <section>
+          <h2>Module 1: AI Basics</h2>
+          <h3>Lesson 1: What Is AI?</h3>
+          <ul>
+            <li>
+              "70 Years Ago Today, the Term Artificial Intelligence Was First
+              Introduced." <i>UMBC AI</i>, University of Maryland, Baltimore
+              County, 31 Aug. 2025,
+              <a
+                href="https://ai.umbc.edu/news/post/151898/"
+                target="_blank"
+                rel="noopener"
+                >ai.umbc.edu/news/post/151898/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              AI4K12 Initiative.
+              <i>Five Big Ideas in Artificial Intelligence</i>. Version 2,
+              Association for the Advancement of Artificial Intelligence and
+              Computer Science Teachers Association,
+              <a
+                href="https://ai4k12.org/wp-content/uploads/AI4K12_Five_Big_Ideas_Poster_v2.pdf"
+                target="_blank"
+                rel="noopener"
+                >ai4k12.org/wp-content/uploads/AI4K12_Five_Big_Ideas_Poster_v2.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Brodsky, Sascha. "IBM Chief Scientist Ruchir Puri Makes the Case
+              for Useful Artificial Intelligence." <i>IBM Think</i>, IBM, 22
+              Apr. 2025,
+              <a
+                href="https://ibm.com/think/news/ruchir-puri-useful-artificial-intelligence"
+                target="_blank"
+                rel="noopener"
+                >ibm.com/think/news/ruchir-puri-useful-artificial-intelligence</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              IBM Data and AI Team. "Types of Artificial Intelligence."
+              <i>IBM Think</i>, IBM, 5 Nov. 2026,
+              <a
+                href="https://www.ibm.com/think/topics/artificial-intelligence-types_msm_moved"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/think/topics/artificial-intelligence-types_msm_moved</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              McCarthy, John. "The Dartmouth Workshop--as Planned and as It
+              Happened." <i>AI: Past and Future</i>, Stanford University, 30
+              Oct. 2006,
+              <a
+                href="https://www-formal.stanford.edu/jmc/slides/dartmouth/dartmouth/node1.html"
+                target="_blank"
+                rel="noopener"
+                >www-formal.stanford.edu/jmc/slides/dartmouth/dartmouth/node1.html</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Mucci, Tim, and Cole Stryker. "Getting Ready for Artificial
+              General Intelligence with Examples." <i>IBM Think</i>, IBM, 1 Apr.
+              2024,
+              <a
+                href="https://www.ibm.com/think/topics/artificial-general-intelligence-examples"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/think/topics/artificial-general-intelligence-examples</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 2: How Machines Learn</h3>
+          <ul>
+            <li>
+              AI4K12 Initiative. <i>5 Big Ideas in Artificial Intelligence</i>.
+              Association for the Advancement of Artificial Intelligence and
+              Computer Science Teachers Association,
+              <a
+                href="https://lists.aaai.org/ai4k12/cache/15944264/2.pdf"
+                target="_blank"
+                rel="noopener"
+                >lists.aaai.org/ai4k12/cache/15944264/2.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Bergmann, Dave. "What Are Machine Learning Algorithms?"
+              <i>IBM Think</i>, IBM, 18 Sept. 2025,
+              <a
+                href="https://www.ibm.com/topics/machine-learning-algorithms"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/topics/machine-learning-algorithms</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              ---. "What Is Machine Learning?" <i>IBM Think</i>, IBM, 18 Aug.
+              2025,
+              <a
+                href="https://www.ibm.com/think/topics/machine-learning"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/think/topics/machine-learning</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              China, Chrystal R. "Five Machine Learning Types to Know."
+              <i>IBM Think</i>, IBM, 20 Dec. 2023,
+              <a
+                href="https://www.ibm.com/blog/machine-learning-types/"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/blog/machine-learning-types/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 3: Chatbots and Generative AI</h3>
+          <ul>
+            <li>
+              Bergmann, Dave. "What Are Machine Learning Algorithms?"
+              <i>IBM Think</i>, IBM, 18 Sept. 2025,
+              <a
+                href="https://www.ibm.com/topics/machine-learning-algorithms"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/topics/machine-learning-algorithms</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Berman, Matthew, et al. "LLM Basics." <i>Understanding AI</i>,
+              Manning Publications, 2026,
+              <a
+                href="https://www.manning.com/preview/understanding-ai/chapter-2"
+                target="_blank"
+                rel="noopener"
+                >www.manning.com/preview/understanding-ai/chapter-2</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Burtell, Matthew, and Helen Toner. "The Surprising Power of Next
+              Word Prediction: Large Language Models Explained, Part 1."
+              <i>Center for Security and Emerging Technology</i>, Georgetown
+              University, 8 Mar. 2024,
+              <a
+                href="https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/"
+                target="_blank"
+                rel="noopener"
+                >cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              White, Jennifer C., and Ryan Cotterell. "Schrödinger's Bat:
+              Diffusion Models Sometimes Generate Polysemous Words in
+              Superposition." <i>arXiv</i>, 23 Nov. 2022,
+              <a
+                href="https://arxiv.org/pdf/2211.13095"
+                target="_blank"
+                rel="noopener"
+                >arxiv.org/pdf/2211.13095</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Woodside, Thomas, and Helen Toner. "How Developers Steer Language
+              Model Outputs: Large Language Models Explained, Part 2."
+              <i>Center for Security and Emerging Technology</i>, Georgetown
+              University, 8 Mar. 2024,
+              <a
+                href="https://cset.georgetown.edu/article/how-developers-steer-language-model-outputs-large-language-models-explained-part-2/"
+                target="_blank"
+                rel="noopener"
+                >cset.georgetown.edu/article/how-developers-steer-language-model-outputs-large-language-models-explained-part-2/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 4: How AI Sees and Hears</h3>
+          <ul>
+            <li>
+              AI4K12 Initiative. <i>5 Big Ideas in Artificial Intelligence</i>.
+              Association for the Advancement of Artificial Intelligence and
+              Computer Science Teachers Association,
+              <a
+                href="https://lists.aaai.org/ai4k12/cache/15944264/2.pdf"
+                target="_blank"
+                rel="noopener"
+                >lists.aaai.org/ai4k12/cache/15944264/2.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Hardesty, Larry. "Study Finds Gender and Skin-Type Bias in
+              Commercial Artificial-Intelligence Systems." <i>MIT News</i>,
+              Massachusetts Institute of Technology, 11 Feb. 2018,
+              <a
+                href="https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212"
+                target="_blank"
+                rel="noopener"
+                >news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>Module 2: Tools &amp; Techniques</h2>
+          <h3>Lesson 1: Types of AI Tools</h3>
+          <ul>
+            <li>
+              "How Netflix's Recommendations System Works."
+              <i>Netflix Help Center</i>, Netflix,
+              <a
+                href="https://help.netflix.com/en/node/100639/us"
+                target="_blank"
+                rel="noopener"
+                >help.netflix.com/en/node/100639/us</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "How YouTube Recommendations Work." <i>YouTube Help</i>, Google,
+              <a
+                href="https://support.google.com/youtube/answer/16089387"
+                target="_blank"
+                rel="noopener"
+                >support.google.com/youtube/answer/16089387</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              IBM Data and AI Team. "Types of Artificial Intelligence."
+              <i>IBM Think</i>, IBM, 5 Nov. 2026,
+              <a
+                href="https://www.ibm.com/think/topics/artificial-intelligence-types_msm_moved"
+                target="_blank"
+                rel="noopener"
+                >www.ibm.com/think/topics/artificial-intelligence-types_msm_moved</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Li, Chunyuan, et al. "Multimodal Foundation Models: From
+              Specialists to General-Purpose Assistants." <i>arXiv</i>, 18 Sept.
+              2023,
+              <a
+                href="https://arxiv.org/pdf/2309.10020"
+                target="_blank"
+                rel="noopener"
+                >arxiv.org/pdf/2309.10020</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 2: Writing Good Prompts</h3>
+          <ul>
+            <li>
+              Dakan, Rick, and Joseph Feller.
+              <i>6 Techniques for Effective Prompt Engineering</i>. Anthropic,
+              2025,
+              <a
+                href="https://www-cdn.anthropic.com/62df988c101af71291b06843b63d39bbd600bed8.pdf"
+                target="_blank"
+                rel="noopener"
+                >www-cdn.anthropic.com/62df988c101af71291b06843b63d39bbd600bed8.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Effective Prompting Techniques."
+              <i>AI Fluency: Framework and Foundations</i>, Anthropic,
+              <a
+                href="https://www.anthropic.com/ai-fluency/deep-dive-2-effective-prompting-techniques"
+                target="_blank"
+                rel="noopener"
+                >www.anthropic.com/ai-fluency/deep-dive-2-effective-prompting-techniques</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Prompt Engineering Overview." <i>Claude Docs</i>, Anthropic,
+              <a
+                href="https://docs.anthropic.com/claude/docs/prompt-engineering"
+                target="_blank"
+                rel="noopener"
+                >docs.anthropic.com/claude/docs/prompt-engineering</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Prompting Best Practices." <i>Claude Docs</i>, Anthropic,
+              <a
+                href="https://docs.anthropic.com/en/docs/be-clear-direct"
+                target="_blank"
+                rel="noopener"
+                >docs.anthropic.com/en/docs/be-clear-direct</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 3: Checking AI's Work</h3>
+          <ul>
+            <li>
+              Caulfield, Mike, and Sam Wineburg. "Learning to Verify."
+              <i>American Educator</i>, Spring 2025,
+              <a
+                href="https://www.aft.org/ae/spring2025/caulfield_wineburg"
+                target="_blank"
+                rel="noopener"
+                >www.aft.org/ae/spring2025/caulfield_wineburg</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Find Trustworthy Information."
+              <i>Center for an Informed Public</i>, University of Washington,
+              <a
+                href="https://depts.washington.edu/learncip/sift"
+                target="_blank"
+                rel="noopener"
+                >depts.washington.edu/learncip/sift</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Goulas, Sofoklis. "Making AI Work for Schools." <i>Brookings</i>,
+              31 July 2025,
+              <a
+                href="https://www.brookings.edu/articles/making-ai-work-for-schools"
+                target="_blank"
+                rel="noopener"
+                >www.brookings.edu/articles/making-ai-work-for-schools</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Sowa, Sarah. "Evaluating Sources."
+              <i>Misinformation on Social Media</i>, Everett Library, Queens
+              University of Charlotte, 17 July 2026,
+              <a
+                href="https://library.queens.edu/misinformation-on-social-media/evaluating-sources"
+                target="_blank"
+                rel="noopener"
+                >library.queens.edu/misinformation-on-social-media/evaluating-sources</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Van Voris, Bob. "Phony ChatGPT Brief Leads to $5,000 Fine for NY
+              Lawyers." <i>Bloomberg Law</i>, 22 June 2023,
+              <a
+                href="https://news.bloomberglaw.com/litigation/chatgpt-phony-legal-filing-case-gets-lawyers-a-5-000-fine"
+                target="_blank"
+                rel="noopener"
+                >news.bloomberglaw.com/litigation/chatgpt-phony-legal-filing-case-gets-lawyers-a-5-000-fine</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 4: Study Smarter with AI</h3>
+          <ul>
+            <li>
+              Neubert, Amy Patterson. "Research Finds Practicing Retrieval Is
+              Best Tool for Learning." <i>Purdue University News</i>, Purdue
+              University, 20 Jan. 2011,
+              <a
+                href="https://www.purdue.edu/newsroom/research/2011/110120KarpickeScience.html"
+                target="_blank"
+                rel="noopener"
+                >www.purdue.edu/newsroom/research/2011/110120KarpickeScience.html</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Retrieval Practice for Improved Learning."
+              <i
+                >Eberly Center for Teaching Excellence and Educational
+                Innovation</i
+              >, Carnegie Mellon University,
+              <a
+                href="https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/retrievalpractice/"
+                target="_blank"
+                rel="noopener"
+                >www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/retrievalpractice/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Rivers, Michelle L. "Test Experience, Direct Instruction, and
+              Their Combination Promote Accurate Beliefs about the Testing
+              Effect." <i>Journal of Intelligence</i>, vol. 11, no. 7, 2023,
+              article 147,
+              <a
+                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10381660"
+                target="_blank"
+                rel="noopener"
+                >pmc.ncbi.nlm.nih.gov/articles/PMC10381660</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>Module 3: Ethical AI</h2>
+          <h3>Lesson 1: Bias and Fairness</h3>
+          <ul>
+            <li>
+              "Amazon Scraps Sexist AI Recruiting Tool." <i>RNZ</i>, Radio New
+              Zealand, 11 Oct. 2018,
+              <a
+                href="https://www.rnz.co.nz/news/world/368488/amazon-scraps-sexist-ai-recruiting-tool"
+                target="_blank"
+                rel="noopener"
+                >www.rnz.co.nz/news/world/368488/amazon-scraps-sexist-ai-recruiting-tool</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Buolamwini, Joy. "Press Kit." <i>Gender Shades</i>, MIT Media Lab,
+              <a
+                href="https://www.media.mit.edu/projects/gender-shades/press-kit/"
+                target="_blank"
+                rel="noopener"
+                >www.media.mit.edu/projects/gender-shades/press-kit/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Dastin, Jeffrey. "Amazon Scraps Secret AI Recruiting Tool That
+              Showed Bias against Women." <i>Euronews</i>, 10 Oct. 2018,
+              <a
+                href="https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women"
+                target="_blank"
+                rel="noopener"
+                >www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Hardesty, Larry. "Study Finds Gender and Skin-Type Bias in
+              Commercial Artificial-Intelligence Systems." <i>MIT News</i>,
+              Massachusetts Institute of Technology, 11 Feb. 2018,
+              <a
+                href="https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212"
+                target="_blank"
+                rel="noopener"
+                >news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Klein, Alyson. "Education Dept.: Teachers Must Be Central to
+              Unlocking How AI Can Improve Learning." <i>Education Week</i>, 24
+              May 2023,
+              <a
+                href="https://www.edweek.org/technology/education-dept-teachers-must-be-central-to-unlocking-how-ai-can-improve-learning/2023/05"
+                target="_blank"
+                rel="noopener"
+                >www.edweek.org/technology/education-dept-teachers-must-be-central-to-unlocking-how-ai-can-improve-learning/2023/05</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Winick, Erin. "Amazon Ditched AI Recruitment Software Because It
+              Was Biased against Women." <i>MIT Technology Review</i>, 10 Oct.
+              2018,
+              <a
+                href="https://www.technologyreview.com/2018/10/10/139858/amazon-ditched-ai-recruitment-software-because-it-was-biased-against-women/"
+                target="_blank"
+                rel="noopener"
+                >www.technologyreview.com/2018/10/10/139858/amazon-ditched-ai-recruitment-software-because-it-was-biased-against-women/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 2: Privacy and Safety</h3>
+          <ul>
+            <li>
+              Caltrider, Jen, and Zoë MacDonald. "How to Protect Your Privacy
+              from ChatGPT and Other AI Chatbots." <i>Privacy Not Included</i>,
+              Mozilla Foundation,
+              <a
+                href="https://www.mozillafoundation.org/en/privacynotincluded/articles/how-to-protect-your-privacy-from-chatgpt-and-other-ai-chatbots/"
+                target="_blank"
+                rel="noopener"
+                >www.mozillafoundation.org/en/privacynotincluded/articles/how-to-protect-your-privacy-from-chatgpt-and-other-ai-chatbots/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Family Emergency Scams." <i>Consumer Advice</i>, Federal Trade
+              Commission,
+              <a
+                href="https://consumer.ftc.gov/scams/family-emergency-scams"
+                target="_blank"
+                rel="noopener"
+                >consumer.ftc.gov/scams/family-emergency-scams</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Federal Bureau of Investigation. "FBI Warns of Scammers
+              Impersonating the IC3." <i>Internet Crime Complaint Center</i>, 20
+              July 2026, Alert no. I-072026-PSA,
+              <a
+                href="https://www.ic3.gov/PSA/2026/PSA260720"
+                target="_blank"
+                rel="noopener"
+                >www.ic3.gov/PSA/2026/PSA260720</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              ---. Infographic on deepfake scams.
+              <i>Internet Crime Complaint Center</i>, 2025,
+              <a
+                href="https://www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf"
+                target="_blank"
+                rel="noopener"
+                >www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Itoi, Nikki Goth. "Be Careful What You Tell Your AI Chatbot."
+              <i>Stanford HAI</i>, Stanford University, 15 Oct. 2025,
+              <a
+                href="https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot"
+                target="_blank"
+                rel="noopener"
+                >hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "Make Sure Your Data Is Safe in Chatbot Conversations."
+              <i>Inside UNSW</i>, UNSW Sydney, 26 Apr. 2023,
+              <a
+                href="https://www.inside.unsw.edu.au/campus-life/make-sure-your-data-safe-in-chatbot-conversations"
+                target="_blank"
+                rel="noopener"
+                >www.inside.unsw.edu.au/campus-life/make-sure-your-data-safe-in-chatbot-conversations</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Puig, Alvaro. "Scammers Use AI to Enhance Their Family Emergency
+              Schemes." <i>Consumer Advice</i>, Federal Trade Commission, 20
+              Mar. 2023,
+              <a
+                href="https://consumer.ftc.gov/node/80688"
+                target="_blank"
+                rel="noopener"
+                >consumer.ftc.gov/node/80688</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Tayur, Rohan, and R. J. Cross. "Your ChatGPT Privacy Questions
+              Answered." <i>NJPIRG</i>, NJPIRG Law and Policy Center, 30 July
+              2025,
+              <a
+                href="https://pirg.org/newjersey/center/resources/chatgpt-privacy/"
+                target="_blank"
+                rel="noopener"
+                >pirg.org/newjersey/center/resources/chatgpt-privacy/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "UNESCO Calls for Regulations on AI Use in Schools."
+              <i>UN News</i>, United Nations, 7 Sept. 2023,
+              <a
+                href="https://news.un.org/en/story/2023/09/1140477"
+                target="_blank"
+                rel="noopener"
+                >news.un.org/en/story/2023/09/1140477</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 3: Using AI Honestly</h3>
+          <ul>
+            <li>
+              Goulas, Sofoklis. "Making AI Work for Schools." <i>Brookings</i>,
+              31 July 2025,
+              <a
+                href="https://www.brookings.edu/articles/making-ai-work-for-schools"
+                target="_blank"
+                rel="noopener"
+                >www.brookings.edu/articles/making-ai-work-for-schools</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Prothero, Arianna. "Need Guidance on How to Avoid AI Pitfalls? New
+              Resources Aim to Help Schools." <i>Education Week</i>, 25 Nov.
+              2024,
+              <a
+                href="https://www.edweek.org/technology/need-guidance-on-how-to-avoid-ai-pitfalls-new-resources-aim-to-help-schools/2024/11"
+                target="_blank"
+                rel="noopener"
+                >www.edweek.org/technology/need-guidance-on-how-to-avoid-ai-pitfalls-new-resources-aim-to-help-schools/2024/11</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              United States, Department of Education.
+              <i
+                >Using Federal Funds to Support AI in Education: U.S. Department
+                of Education Guidance</i
+              >. 2025. North Dakota Department of Public Instruction,
+              <a
+                href="https://www.nd.gov/dpi/sites/www/files/documents/Academic%20Support/Using%20Federal%20Funds%20to%20Support%20AI%20in%20Education.pdf"
+                target="_blank"
+                rel="noopener"
+                >www.nd.gov/dpi/sites/www/files/documents/Academic%20Support/Using%20Federal%20Funds%20to%20Support%20AI%20in%20Education.pdf</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "U.S. Department of Education Issues Guidance on Artificial
+              Intelligence Use in Schools, Proposes Additional Supplemental
+              Priority." <i>U.S. Department of Education</i>, 22 July 2025,
+              <a
+                href="https://www.ed.gov/about/news/press-release/us-department-of-education-issues-guidance-artificial-intelligence-use-schools-proposes-additional-supplemental-priority"
+                target="_blank"
+                rel="noopener"
+                >www.ed.gov/about/news/press-release/us-department-of-education-issues-guidance-artificial-intelligence-use-schools-proposes-additional-supplemental-priority</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+          <h3>Lesson 4: Giving Credit and Citing AI</h3>
+          <ul>
+            <li>
+              Colquhoun, Cristina. "MLA and AI."
+              <i>AI in Academic Research and Writing</i>, Oklahoma State
+              University Libraries, 22 Sept. 2026,
+              <a
+                href="https://info.library.okstate.edu/AI/MLA"
+                target="_blank"
+                rel="noopener"
+                >info.library.okstate.edu/AI/MLA</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              "How Do I Cite Generative AI in MLA Style?"
+              <i>MLA Style Center</i>, Modern Language Association of America,
+              13 Aug. 2025,
+              <a
+                href="https://style.mla.org/citing-generative-ai/"
+                target="_blank"
+                rel="noopener"
+                >style.mla.org/citing-generative-ai/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Lange, Sami, et al. "AI-Generated Content."
+              <i>MLA in Minutes: 9th Edition</i>, Maricopa Open Digital Press,
+              <a
+                href="https://open.maricopa.edu/mlainminutes9thedition/?p=456"
+                target="_blank"
+                rel="noopener"
+                >open.maricopa.edu/mlainminutes9thedition/?p=456</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              ---. "Generative AI." <i>APA in Minutes</i>, Maricopa Open Digital
+              Press, 2022,
+              <a
+                href="https://open.maricopa.edu/apainminutes/chapter/generative-ai-and-citation/"
+                target="_blank"
+                rel="noopener"
+                >open.maricopa.edu/apainminutes/chapter/generative-ai-and-citation/</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              McAdoo, Timothy, et al. "Citing Generative AI in APA Style: Part
+              1--Reference Formats." <i>APA Style</i>, American Psychological
+              Association, 9 Sept. 2025,
+              <a
+                href="https://apastyle.apa.org/blog/cite-generative-ai-references"
+                target="_blank"
+                rel="noopener"
+                >apastyle.apa.org/blog/cite-generative-ai-references</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Medaille, Ann. "Generative AI."
+              <i>APA Citation Guide (7th Edition)</i>, University of Nevada,
+              Reno Libraries, 14 Aug. 2026,
+              <a
+                href="https://guides.library.unr.edu/apacitation/generativeai"
+                target="_blank"
+                rel="noopener"
+                >guides.library.unr.edu/apacitation/generativeai</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+            <li>
+              Weinstein, Zoe. "MLA." <i>Citing Generative AI</i>, Brandeis
+              University Library, 3 Sept. 2026,
+              <a
+                href="https://guides.library.brandeis.edu/citeai/mla"
+                target="_blank"
+                rel="noopener"
+                >guides.library.brandeis.edu/citeai/mla</a
+              >. Accessed 13 Dec. 2026.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>Images</h2>
+          <p>
+            The images on this site, including the logo and mascot, were
+            generated using Claude, an AI model made by Anthropic.
+          </p>
+        </section>
+      </main>
+    </template>
+
+    <template id="t-dashboard">
+      <main class="profile-page">
+        <section id="profile" class="card profile"></section>
+        <section id="stats" class="stat-grid"></section>
+
+        <h2>Daily goal</h2>
+        <section id="daily" class="card daily"></section>
+
+        <h2>Module progress</h2>
+        <section id="modprog" class="card"></section>
+
+        <h2>Ranks</h2>
+        <ol id="ladder" class="ladder"></ol>
+
+        <h2>Badges</h2>
+        <ul id="badges" class="badges"></ul>
+
+        <div class="settings">
+          <button id="reset" class="btn ghost">Reset progress</button>
+        </div>
+      </main>
+
+      <div id="toast" class="toast"></div>
+    </template>
+
+    <template id="t-lesson">
+      <div class="lesson-top">
+        <button id="quit" class="x" aria-label="Quit lesson">✕</button>
+        <a href="#/" class="lesson-logo"
+          ><img src="images/logo.svg" alt="AI Ranked"
+        /></a>
+        <div class="progress"><div id="fill"></div></div>
+        <div class="hearts">♥ <b id="hearts">5</b></div>
+      </div>
+
+      <main id="stage" class="stage"></main>
+      <footer id="bar" class="bar"></footer>
+
+      <div id="toast" class="toast"></div>
+    </template>
+
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
